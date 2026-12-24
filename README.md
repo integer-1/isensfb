@@ -124,4 +124,4 @@ Written in Korean:
 
 ## License
 
-_TODO: Choose a license._
+[MIT](LICENSE). The brand name and colour referenced in this fictional project belong to their owner and are not covered by this license.
