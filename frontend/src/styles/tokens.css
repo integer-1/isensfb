@@ -1,0 +1,21 @@
+:root {
+  --navy-900: #0f1f3d;
+  --navy-700: #1f3a6e;
+  --navy-500: #3d5fa8;
+  --navy-100: #e6ecf7;
+  --white: #ffffff;
+  --gray-50: #f7f8fa;
+  --gray-200: #e3e6ec;
+  --gray-500: #6b7280;
+  --text: #1a2233;
+
+  /* alert levels */
+  --normal: #1e8a4c;
+  --normal-bg: #e7f5ec;
+  --warning: #c2660a;
+  --warning-bg: #fdf0e1;
+  --critical: #c52f2f;
+  --critical-bg: #fbe9e9;
+
+  --radius: 10px;
+}

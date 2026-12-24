@@ -1,0 +1,23 @@
+.pageHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.card { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; min-width: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.kpi { border: 1px solid var(--gray-200); border-top: 3px solid var(--navy-700); border-radius: var(--radius); padding: 12px 14px; }
+.kpiLabel { color: var(--gray-500); font-size: 12px; }
+.kpiValue { font-size: 20px; white-space: nowrap; font-weight: 700; color: var(--navy-900); margin-top: 4px; }
+.kpiSub { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.table th { text-align: left; background: var(--navy-100); color: var(--navy-900); font-weight: 600; padding: 8px 10px; }
+.table td { padding: 7px 10px; border-bottom: 1px solid var(--gray-200); }
+.table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.normal { color: var(--normal); background: var(--normal-bg); }
+.warning { color: var(--warning); background: var(--warning-bg); }
+.critical { color: var(--critical); background: var(--critical-bg); }
+.unavailable { color: var(--gray-500); background: var(--gray-50); }
+.note { background: var(--gray-50); border-radius: 8px; padding: 10px 12px; color: var(--gray-500); margin-bottom: 12px; }
+.error { background: var(--critical-bg); color: var(--critical); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.success { background: var(--normal-bg); color: var(--normal); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+@media (max-width: 900px) { .columns { grid-template-columns: 1fr; } }

@@ -52,9 +52,11 @@ DEFAULT_THRESHOLDS = {
 def evaluate(kpis: dict, thresholds: dict, region_kpis: dict | None = None) -> dict:
     """Judge one store. The store takes the highest level among its metrics."""
     reasons, unavailable, levels = [], [], []
+    by_metric = {}
     for metric, threshold in thresholds.items():
         value = kpis[metric]
         level = threshold.judge(value)
+        by_metric[metric] = level
         if level == UNAVAILABLE:
             unavailable.append(metric)
             continue
@@ -74,4 +76,9 @@ def evaluate(kpis: dict, thresholds: dict, region_kpis: dict | None = None) -> d
                        f"(기준 {float(bound):g}% {relation})",
         })
     overall = max(levels, key=SEVERITY.__getitem__) if levels else UNAVAILABLE
-    return {"level": overall, "reasons": reasons, "unavailable": unavailable}
+    return {
+        "level": overall,
+        "metrics": by_metric,
+        "reasons": reasons,
+        "unavailable": unavailable,
+    }

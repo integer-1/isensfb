@@ -1,10 +1,10 @@
 # isensfb
 
-> This project is at an early stage. This README is an initial draft and will grow along with the code.
+> This project is under development.
 
 ## Overview
 
-_TODO: Describe what isensfb does and who it is for._
+A management system for a franchise headquarters: it analyzes daily store results, flags stores that need attention and, in a later stage, will add AI analysis and weekly reports. All data is fictional.
 
 ## Data
 
@@ -34,16 +34,59 @@ Monetary values appear to be in Korean won (KRW).
 
 ## Getting Started
 
+Requirements: Python 3.12 (managed by [uv](https://docs.astral.sh/uv/)) and Node.js 22 or later.
+
 ```bash
 git clone https://github.com/integer-1/isensfb.git
 cd isensfb
+python3 -m pip install --user uv
+python3 -m uv sync
+(cd frontend && npm install && npm run build)
 ```
 
-_TODO: Add requirements, installation steps, and how to run the project._
+Load the initial data (or upload the CSV on the Data Management screen):
 
-## Usage
+```bash
+(cd backend && python3 -m uv run python -m app.cli ../data/beoltoon_daily_sales_final.csv)
+```
 
-_TODO: Add usage examples._
+Start the server and open http://localhost:8000:
+
+```bash
+python3 -m uv run uvicorn app.main:app --app-dir backend --port 8000
+```
+
+The server is for local use only. It has no login.
+
+## Development
+
+Run the API server above, then the Vite dev server in a second terminal (http://localhost:5173):
+
+```bash
+(cd frontend && npm run dev)
+```
+
+Run the tests:
+
+```bash
+python3 -m uv run pytest
+```
+
+## Project Layout
+
+| Path | Content |
+| --- | --- |
+| `backend/app/ingest` | CSV validation, storage, reconciliation |
+| `backend/app/kpi` | KPI formulas, weekly aggregation, alert rules, settings |
+| `backend/app/web` | Read models for the screens |
+| `frontend/src` | React screens |
+| `tests` | Tests and exception data |
+
+## Status
+
+Implemented: CSV ingestion, KPI and alert calculation, and the Overview, Store Performance, Alerts, Data Management and Settings screens.
+
+Not implemented yet: AI analysis, weekly reports, and automatic input folder detection.
 
 ## License
 
