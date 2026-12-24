@@ -110,26 +110,52 @@ function AreaStores({ stores, observations }) {
   )
 }
 
-const areaLabel = (store) => `${areaName(store.area_id)} 권역`
+const AREA_METRICS = [
+  ['target_achievement', '목표 달성률', percent],
+  ['sales_growth', '전주 대비 매출', change],
+  ['customer_growth', '전주 대비 고객 수', change],
+  ['operating_margin', '운영이익률', percent],
+]
 
-/** A card about an area opens the list of its stores. */
-function ObservationCard({ observation, stores, observations }) {
-  const [open, setOpen] = useState(false)
-  const evidence = evidenceOf(observation)
-  const subject = subjectOf(observation)
-  const inArea = stores.filter((s) => areaLabel(s) === subject)
+function ObservationCard({ observation }) {
   return (
     <div className={styles.card}>
-      {inArea.length > 0 ? (
-        <button type="button" className={styles.areaButton} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {subject} <span>점포 {inArea.length}개 {open ? '▲' : '▼'}</span>
-        </button>
-      ) : (
-        <div className={styles.cardTitle}>{subject ?? '관찰'}</div>
-      )}
-      {open && <AreaStores stores={inArea} observations={observations} />}
-      <Values evidence={evidence} />
+      <div className={styles.cardTitle}>{subjectOf(observation) ?? '관찰'}</div>
+      <Values evidence={evidenceOf(observation)} />
       <p>{observation.description}</p>
+    </div>
+  )
+}
+
+/** One card per area, opening the list of its stores. Areas the analysis skipped show computed values only. */
+function AreaCard({ label, kpis, stores, observations }) {
+  const [open, setOpen] = useState(false)
+  const own = observations.filter((o) => subjectOf(o) === label)
+  return (
+    <div className={styles.card}>
+      <button type="button" className={styles.areaButton} aria-expanded={open} onClick={() => setOpen(!open)}>
+        {label} <span>점포 {stores.length}개 {open ? '▲' : '▼'}</span>
+      </button>
+      {open && <AreaStores stores={stores} observations={observations} />}
+      {own.map((o, i) => (
+        <div key={i}>
+          <Values evidence={evidenceOf(o)} />
+          <p>{o.description}</p>
+        </div>
+      ))}
+      {own.length === 0 && (
+        <>
+          <div className={styles.values}>
+            {AREA_METRICS.map(([key, name, format]) => (
+              <div key={key} className={styles.value}>
+                <span>{name}</span>
+                <strong>{format(kpis[key])}</strong>
+              </div>
+            ))}
+          </div>
+          <p className={styles.meta}>AI가 이 권역에 대해 따로 관찰한 내용은 없습니다. 위 숫자는 시스템 계산값입니다.</p>
+        </>
+      )}
     </div>
   )
 }
@@ -158,16 +184,18 @@ function ListCard({ title, tag, items }) {
   )
 }
 
-export function AiResult({ item, stores = [] }) {
+export function AiResult({ item, stores = [], areas = {} }) {
   if (!item) return null
   const { analysis, error, stale } = item
   const order = Object.keys(PRIORITY)
   const actions = analysis
     ? [...analysis.actions].sort((a, b) => order.indexOf(a.priority) - order.indexOf(b.priority))
     : []
-  // A store listed inside an area card does not need a card of its own.
-  const areaCards = new Set(analysis?.observations.map(subjectOf))
-  const listed = new Set(stores.filter((s) => areaCards.has(areaLabel(s))).map((s) => s.store_name))
+  // Areas and their stores are shown in the area cards, everything else gets its own card.
+  const areaCards = Object.entries(areas).map(([id, kpis]) => ({
+    id, kpis, label: `${areaName(id)} 권역`, stores: stores.filter((s) => s.area_id === id),
+  }))
+  const listed = new Set(areaCards.flatMap((a) => [a.label, ...a.stores.map((s) => s.store_name)]))
   const cards = analysis?.observations.filter((o) => !listed.has(subjectOf(o))) ?? []
   return (
     <>
@@ -184,7 +212,15 @@ export function AiResult({ item, stores = [] }) {
 
           <h3>관찰된 이상 징후와 근거</h3>
           <Folded items={cards} limit={3} className={styles.grid}
-            render={(o, i) => <ObservationCard key={i} observation={o} stores={stores} observations={analysis.observations} />} />
+            render={(o, i) => <ObservationCard key={i} observation={o} />} />
+          {areaCards.length > 0 && (
+            <div className={`${styles.grid} ${styles.areas}`}>
+              {areaCards.map((a) => (
+                <AreaCard key={a.id} label={a.label} kpis={a.kpis} stores={a.stores}
+                  observations={analysis.observations} />
+              ))}
+            </div>
+          )}
 
           <h3>해석과 확인 사항</h3>
           <div className={styles.grid}>

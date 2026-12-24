@@ -119,7 +119,7 @@ export default function Overview() {
 
       <Card title={`AI 경영 분석 요약 (${data.week_start} 주)`}>
         <AiControls {...ai} />
-        <AiResult item={ai.data?.summary} stores={data.stores} />
+        <AiResult item={ai.data?.summary} stores={data.stores} areas={data.areas} />
       </Card>
     </>
   )
