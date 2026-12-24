@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { areaName, LEVEL_ORDER, LEVELS, percent } from '../components/format.js'
-import { AiNotice, Badge, Card, Note, PageHead, Status, Table } from '../components/ui.jsx'
+import { AiControls, AiResult, useAnalysis } from '../components/ai.jsx'
+import { Badge, Card, Note, PageHead, Status, Table } from '../components/ui.jsx'
 import { useWeek, WeekNotice, WeekSelect } from '../components/week.jsx'
 
 export default function Alerts() {
   const week = useWeek()
   const [level, setLevel] = useState('alerted')
   const { data } = week
+  const ai = useAnalysis(week.selected)
 
   const stores = (data?.stores ?? [])
     .filter((s) => (level === 'all' ? true : level === 'alerted' ? s.alert.level !== 'normal' : s.alert.level === level))
@@ -28,7 +30,7 @@ export default function Alerts() {
       {data && (
         <>
           <WeekNotice data={data} />
-          <AiNotice />
+          <AiControls {...ai} />
           {stores.length === 0 && <Note>해당하는 점포가 없습니다.</Note>}
           {stores.map((s) => (
             <Card key={s.store_id}>
@@ -43,6 +45,12 @@ export default function Alerts() {
                 { key: 'bound', label: '기준', num: true, render: (r) => percent(r.bound) },
                 { key: 'region', label: '같은 권역', num: true, render: (r) => percent(r.region_value) },
               ]} />
+              {ai.data?.stores[s.store_id] && (
+                <details>
+                  <summary>AI 원인 가설 및 개선과제</summary>
+                  <AiResult item={ai.data.stores[s.store_id]} />
+                </details>
+              )}
             </Card>
           ))}
         </>

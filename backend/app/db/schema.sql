@@ -75,3 +75,38 @@ CREATE TABLE IF NOT EXISTS target_changes (
     effective_from TEXT NOT NULL,
     changed_at     TEXT NOT NULL
 );
+
+-- One run = one analysis request (the week summary or one store). scope is 'week' or a store id.
+CREATE TABLE IF NOT EXISTS ai_runs (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_start    TEXT NOT NULL,
+    scope         TEXT NOT NULL,
+    status        TEXT NOT NULL CHECK (status IN ('success', 'failed')),
+    error         TEXT,
+    model         TEXT NOT NULL,
+    input_hash    TEXT NOT NULL,
+    input_tokens  INTEGER NOT NULL DEFAULT 0,
+    output_tokens INTEGER NOT NULL DEFAULT 0,
+    started_at    TEXT NOT NULL,
+    duration_ms   INTEGER NOT NULL,
+    content       TEXT  -- analysis JSON, only when successful
+);
+
+CREATE TABLE IF NOT EXISTS ai_attempts (
+    run_id     INTEGER NOT NULL REFERENCES ai_runs (id),
+    attempt_no INTEGER NOT NULL,
+    error      TEXT,  -- NULL when the attempt succeeded
+    duration_ms INTEGER NOT NULL,
+    PRIMARY KEY (run_id, attempt_no)
+);
+
+-- Weekly report snapshots. One current report per week; older versions are kept.
+CREATE TABLE IF NOT EXISTS reports (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_start   TEXT NOT NULL,
+    version      INTEGER NOT NULL,
+    data_hash    TEXT NOT NULL,
+    created_at   TEXT NOT NULL,
+    content      TEXT NOT NULL,  -- JSON
+    UNIQUE (week_start, version)
+);

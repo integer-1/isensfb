@@ -75,12 +75,3 @@ export function ReferenceProfit({ value }) {
     </Note>
   )
 }
-
-export function AiNotice({ status }) {
-  return (
-    <Note>
-      AI 분석 미연결: AI 분석 기능은 아직 구현되지 않았습니다(4단계). 생성된 AI 분석 결과는 없습니다.
-      {status && ` API 키: ${status.key_configured ? '설정됨' : '없음'}`}
-    </Note>
-  )
-}

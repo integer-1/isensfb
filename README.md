@@ -58,6 +58,22 @@ python3 -m uv run uvicorn app.main:app --app-dir backend --port 8000
 
 The server is for local use only. It has no login.
 
+## AI Analysis
+
+The server calls the Claude API (`claude-opus-5-6`) to analyze the latest complete week: one call for the week summary and one per alerted store. KPIs and alerts are computed by the program; the model only interprets them.
+
+1. Create an API key in the [Claude Console](https://platform.claude.com/).
+2. `cp .env.example .env` and set `ANTHROPIC_API_KEY` in `.env`.
+3. Restart the server.
+
+It runs automatically after an upload, after a threshold or target change, and at server start. Unchanged inputs are not sent again. Each call is retried up to 3 times and recorded on the Data Management screen. Without a key the screens show that AI is not connected. API usage is billed to your Console organization.
+
+## Weekly Reports and Input Folder
+
+A report is generated for every completed week (Monday to Sunday) and updated as a new version when its figures, alerts, data issues or AI results change. View and download it on the Weekly Report screen.
+
+CSV files copied into `data/inbox/` are processed automatically while the server runs, then moved to `processed/` or `rejected/`.
+
 ## Development
 
 Run the API server above, then the Vite dev server in a second terminal (http://localhost:5173):
@@ -78,15 +94,17 @@ python3 -m uv run pytest
 | --- | --- |
 | `backend/app/ingest` | CSV validation, storage, reconciliation |
 | `backend/app/kpi` | KPI formulas, weekly aggregation, alert rules, settings |
+| `backend/app/ai` | Claude API calls, retries, stored analyses |
+| `backend/app/reports` | Weekly report snapshots and HTML |
 | `backend/app/web` | Read models for the screens |
 | `frontend/src` | React screens |
 | `tests` | Tests and exception data |
 
 ## Status
 
-Implemented: CSV ingestion, KPI and alert calculation, and the Overview, Store Performance, Alerts, Data Management and Settings screens.
+Implemented: CSV ingestion, KPI and alert calculation, AI analysis, weekly reports, input folder detection, and the Overview, Store Performance, Alerts, Data Management and Settings screens.
 
-Not implemented yet: AI analysis, weekly reports, and automatic input folder detection.
+Not implemented: connection to real POS or ERP systems, login and user permissions.
 
 ## License
 

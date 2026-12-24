@@ -82,8 +82,17 @@ export default function DataManagement() {
               { key: 'message', label: '사유' },
             ]} />
           </Card>
-          <Card title="AI 호출 이력">
-            <Note>AI 연동 전이라 호출 이력이 없습니다.</Note>
+          <Card title="AI 호출 이력 (최근 100건)">
+            <Table rowKey="id" rows={data.ai_runs} empty="AI 호출 이력이 없습니다." columns={[
+              { key: 'started_at', label: '시각', render: (r) => r.started_at.replace('T', ' ').slice(0, 19) },
+              { key: 'week_start', label: '주차' },
+              { key: 'scope', label: '대상', render: (r) => (r.scope === 'week' ? '주차 전체' : r.store_name) },
+              { key: 'status', label: '결과', render: (r) => (r.status === 'success' ? '성공' : '실패') },
+              { key: 'attempts', label: '시도', num: true, render: (r) => r.attempts.length },
+              { key: 'tokens', label: '입력/출력 토큰', num: true, render: (r) => `${number(r.input_tokens)} / ${number(r.output_tokens)}` },
+              { key: 'duration_ms', label: '소요 시간', num: true, render: (r) => `${number(r.duration_ms / 1000, 1)}초` },
+              { key: 'error', label: '실패 원인' },
+            ]} />
           </Card>
         </>
       )}

@@ -4,7 +4,8 @@ import {
 } from 'recharts'
 import { useApi } from '../api/client.js'
 import { areaName, change, LEVEL_ORDER, manwon, number, percent, won } from '../components/format.js'
-import { AiNotice, Badge, Card, Kpi, Note, PageHead, ReferenceProfit, Status, Table } from '../components/ui.jsx'
+import { AiControls, AiResult, useAnalysis } from '../components/ai.jsx'
+import { Badge, Card, Kpi, Note, PageHead, ReferenceProfit, Status, Table } from '../components/ui.jsx'
 import { useWeek, WeekNotice, WeekSelect } from '../components/week.jsx'
 import styles from '../components/ui.module.css'
 
@@ -42,6 +43,7 @@ export default function Overview() {
   const trend = useApi('/trend')
   const status = useApi('/data')
   const { data } = week
+  const ai = useAnalysis(week.selected)
 
   if (week.empty) {
     return (
@@ -107,13 +109,16 @@ export default function Overview() {
           <p><Link to={`/alerts?week=${data.week_start}`}>전체 경고 보기 ({alerted.length})</Link></p>
         </Card>
         <div>
-          <Card title="최신 AI 경영 분석 요약"><AiNotice status={status.data.ai} /></Card>
+          <Card title={`AI 경영 분석 요약 (${data.week_start} 주)`}>
+            <AiControls {...ai} />
+            <AiResult item={ai.data?.summary} />
+          </Card>
           <Card title="데이터 처리 상태">
             <p>저장 {number(status.data.range.rows)}행 · 점포 {status.data.store_count}개 · {status.data.range.first_date} ~ {status.data.range.last_date}</p>
             <p>오류 {status.data.issue_counts.error ?? 0} · 충돌 {status.data.issue_counts.conflict ?? 0} · 중복 {status.data.issue_counts.duplicate ?? 0} · 주의 {status.data.issue_counts.warning ?? 0}</p>
             {last && <p>최근 처리: {last.file_name} ({last.status === 'processed' ? '완료' : '거부'}, {last.started_at.replace('T', ' ').slice(0, 19)})</p>}
             <p>점포 합계와 전체 합계 차이: {won(status.data.store_reconciliation.difference)}</p>
-            <p>AI 실행 상태: 미연결</p>
+            <p>AI 실행 상태: {!ai.data?.ai.key_configured ? '미연결' : ai.data.ai.running ? '실행 중' : '연결됨 (대기)'}</p>
           </Card>
         </div>
       </div>

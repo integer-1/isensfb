@@ -1,10 +1,10 @@
 """Read models for the screens. All numbers come from the stored data."""
 
 import datetime as dt
-import os
 import sqlite3
 from fractions import Fraction
 
+from app.ai.service import run_history, status as ai_status
 from app.ingest.reconcile import reconcile_batch, reconcile_stores
 from app.kpi.metrics import compute_kpis
 from app.kpi.settings import current_thresholds, load_rows
@@ -103,11 +103,6 @@ def store_detail(conn: sqlite3.Connection, store_id: str) -> dict | None:
     return {**dict(store), "history": history, "daily": daily}
 
 
-def ai_status() -> dict:
-    """AI analysis is not built yet; only report whether a key is present."""
-    return {"implemented": False, "key_configured": bool(os.environ.get("ANTHROPIC_API_KEY"))}
-
-
 def data_status(conn: sqlite3.Connection) -> dict:
     batches = []
     for row in conn.execute("SELECT * FROM ingest_batches ORDER BY id DESC LIMIT 100"):
@@ -129,6 +124,7 @@ def data_status(conn: sqlite3.Connection) -> dict:
         "issue_counts": counts,
         "store_reconciliation": reconcile_stores(conn),
         "ai": ai_status(),
+        "ai_runs": run_history(conn),
     }
 
 

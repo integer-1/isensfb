@@ -82,8 +82,9 @@ export default function Settings() {
         ]} />
       </Card>
       <Card title="AI 연결 및 실행 상태">
-        <p>AI 분석 기능: 미구현 (4단계)</p>
-        <p>API 키(ANTHROPIC_API_KEY): {data.ai.key_configured ? '설정됨' : '없음'}</p>
+        <p>API 키(ANTHROPIC_API_KEY): {data.ai.key_configured ? '설정됨' : '없음 (AI 미연결)'}</p>
+        <p>모델: {data.ai.model}</p>
+        <p>실행 이력은 Data Management에서 확인합니다.</p>
       </Card>
     </>
   )
