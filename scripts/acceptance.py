@@ -59,17 +59,17 @@ def counts(batch):
             f" · 금액 차이 {batch['reconciliation']['difference']:,}원")
 
 
-@scenario("서로 다른 기간·점포의 정상 입력 3건", "tests/data/normal_1~3.csv")
+@scenario("서로 다른 기간·점포의 정상 입력 3건", "data/demo/1~3_normal_week_*.csv")
 def normal(tmp, check):
     _, client = new_app(tmp)
-    for number in (1, 2, 3):
-        batch = upload(client, DATA / f"normal_{number}.csv")
-        check(f"normal_{number}: {counts(batch)}",
+    for number, name in enumerate(sorted((ROOT / "data" / "demo").glob("*_normal_*.csv")), 1):
+        batch = upload(client, name)
+        check(f"{name.name}: {counts(batch)}",
               batch["accepted_rows"] == batch["source_rows"] > 0
               and batch["reconciliation"]["difference"] == 0)
-    status = client.get("/api/data").json()
-    check(f"점포 {status['store_count']}개, 기간 {status['range']['first_date']} ~ {status['range']['last_date']}",
-          status["store_count"] == 3)
+        reports = client.get("/api/reports").json()["reports"]
+        check(f"업로드 {number}회 후 주간 보고서 {len(reports)}건 (최신 {reports[0]['week_start'] if reports else '-'})",
+              len(reports) == number)
 
 
 @scenario("중복 입력", "tests/data/duplicate_rows.csv, conflict_rows.csv")

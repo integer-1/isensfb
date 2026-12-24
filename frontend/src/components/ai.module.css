@@ -2,7 +2,6 @@
 .analysis h3 { font-size: 14px; color: var(--ink); margin: 18px 0 8px; }
 .summary { background: var(--main-soft); border-left: 5px solid var(--main); border-radius: var(--radius); padding: 14px 16px; font-size: 15px; }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.areas { margin-top: 12px; }
 .card { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
 .card p { margin: 8px 0 0; }
 .cardTitle { font-weight: 700; color: var(--ink); }
@@ -17,8 +16,8 @@
 .value strong { font-size: 17px; }
 .value small { font-size: 11px; color: var(--gray-500); }
 .bullet { border-top: 1px solid var(--gray-200); padding-top: 8px; }
-.more { margin-top: 8px; }
-.more > div { margin-top: 8px; }
+.full { margin-top: 14px; }
+.analysis .full > summary { text-align: center; font-weight: 700; color: var(--ink); background: var(--main-soft); border-radius: var(--radius); padding: 10px; font-size: 14px; }
 .analysis summary { cursor: pointer; color: var(--gray-500); font-size: 13px; margin-top: 6px; }
 .tag { background: var(--warning-bg); color: var(--warning); border-radius: 999px; padding: 1px 8px; font-size: 11px; }
 .meta { color: var(--gray-500); font-size: 12px; margin-top: 4px; }
@@ -27,3 +26,4 @@
 .stores { list-style: none; margin: 8px 0 0; padding: 0; }
 .stores li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; border-top: 1px solid var(--gray-200); padding: 6px 0; font-size: 13px; }
 .storeNote { flex-basis: 100%; }
+.inner { margin-top: 12px; }

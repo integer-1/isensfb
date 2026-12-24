@@ -42,22 +42,6 @@ export function AiControls({ data, error, run }) {
   return <p><button onClick={run}>AI 분석 실행</button> <small>결과가 없거나 입력이 바뀐 항목만 호출합니다.</small></p>
 }
 
-/** Show the first few items and fold the rest. */
-function Folded({ items, limit, className, render }) {
-  const rest = items.slice(limit)
-  return (
-    <>
-      <div className={className}>{items.slice(0, limit).map(render)}</div>
-      {rest.length > 0 && (
-        <details className={styles.more}>
-          <summary>{rest.length}개 더 보기</summary>
-          <div className={className}>{rest.map(render)}</div>
-        </details>
-      )}
-    </>
-  )
-}
-
 const evidenceOf = (o) => o.evidence.filter((e) => e.subject)
 const subjectOf = (o) => evidenceOf(o)[0]?.subject
 
@@ -179,7 +163,7 @@ function ListCard({ title, tag, items }) {
   return (
     <div className={styles.card}>
       <div className={styles.cardTitle}>{title} {tag && <span className={styles.tag}>{tag}</span>}</div>
-      <Folded items={items} limit={3} render={(item, i) => <p key={i} className={styles.bullet}>{item}</p>} />
+      {items.map((item, i) => <p key={i} className={styles.bullet}>{item}</p>)}
     </div>
   )
 }
@@ -207,27 +191,39 @@ export function AiResult({ item, stores = [], areas = {} }) {
           <div className={styles.summary}>{analysis.summary}</div>
 
           <h3>개선과제</h3>
-          <Folded items={actions} limit={3} className={styles.grid}
-            render={(a, i) => <ActionCard key={i} action={a} />} />
+          <div className={styles.grid}>
+            {actions.slice(0, 3).map((a, i) => <ActionCard key={i} action={a} />)}
+          </div>
 
-          <h3>관찰된 이상 징후와 근거</h3>
-          <Folded items={cards} limit={3} className={styles.grid}
-            render={(o, i) => <ObservationCard key={i} observation={o} />} />
-          {areaCards.length > 0 && (
-            <div className={`${styles.grid} ${styles.areas}`}>
+          <details className={styles.full}>
+            <summary>자세히 보기</summary>
+            {actions.length > 3 && (
+              <>
+                <h3>나머지 개선과제</h3>
+                <div className={styles.grid}>
+                  {actions.slice(3).map((a, i) => <ActionCard key={i} action={a} />)}
+                </div>
+              </>
+            )}
+
+            <h3>관찰된 이상 징후와 근거</h3>
+            <div className={styles.grid}>
+              {cards.map((o, i) => <ObservationCard key={i} observation={o} />)}
               {areaCards.map((a) => (
                 <AreaCard key={a.id} label={a.label} kpis={a.kpis} stores={a.stores}
                   observations={analysis.observations} />
               ))}
             </div>
-          )}
 
-          <h3>해석과 확인 사항</h3>
-          <div className={styles.grid}>
-            <ListCard title="전주 대비 변화" items={[analysis.week_over_week]} />
-            <ListCard title="원인 가설" tag="AI 추론, 미확인" items={analysis.hypotheses} />
-            <ListCard title="추가 확인이 필요한 정보" items={analysis.checks_needed} />
-          </div>
+            <details className={styles.full}>
+              <summary>해석과 확인 사항 자세히 보기</summary>
+              <div className={`${styles.grid} ${styles.inner}`}>
+                <ListCard title="전주 대비 변화" items={[analysis.week_over_week]} />
+                <ListCard title="원인 가설" tag="AI 추론, 미확인" items={analysis.hypotheses} />
+                <ListCard title="추가 확인이 필요한 정보" items={analysis.checks_needed} />
+              </div>
+            </details>
+          </details>
           <div className={styles.meta}>{item.model} · {item.created_at.replace('T', ' ').slice(0, 19)}</div>
         </div>
       )}

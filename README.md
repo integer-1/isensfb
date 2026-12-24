@@ -104,6 +104,8 @@ python3 -m uv run python scripts/export_logs.py
 
 Written in Korean:
 
+- [Demonstration guide](docs/demo.md): the four demonstration cases, using `data/demo/`
+- [Reconciliation](docs/reconciliation.md): store and overall totals checked against the raw CSV
 - [Test results](docs/test_results.md): the ten scenarios, processing time and manual steps
 - [Implemented and not implemented features](docs/features.md)
 - [AI call and processing logs](docs/logs/)
