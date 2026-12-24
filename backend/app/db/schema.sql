@@ -58,3 +58,20 @@ CREATE TABLE IF NOT EXISTS ingest_issues (
     total_sales INTEGER,
     raw         TEXT
 );
+
+-- Append-only setting changes; the latest one applies.
+CREATE TABLE IF NOT EXISTS threshold_changes (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    metric        TEXT NOT NULL,
+    normal_bound  TEXT NOT NULL,
+    warning_bound TEXT NOT NULL,
+    changed_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS target_changes (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    store_id       TEXT NOT NULL REFERENCES stores (store_id),
+    daily_target   INTEGER,  -- NULL restores the value from the CSV
+    effective_from TEXT NOT NULL,
+    changed_at     TEXT NOT NULL
+);
