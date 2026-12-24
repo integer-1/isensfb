@@ -13,6 +13,9 @@ export const AREA_NAMES = {
 }
 export const areaName = (id) => AREA_NAMES[id] ?? id
 
+// Blue when the target is met (100% or more), red when it is not.
+export const achievementColor = (v) => (v === null ? undefined : v >= 100 ? 'var(--met)' : 'var(--missed)')
+
 export const LEVELS = { critical: '위험', warning: '주의', normal: '정상', unavailable: '산출 불가' }
 export const LEVEL_ORDER = { critical: 0, warning: 1, unavailable: 2, normal: 3 }
 

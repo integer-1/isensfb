@@ -19,11 +19,11 @@ export function Card({ title, children }) {
   )
 }
 
-export function Kpi({ label, value, sub }) {
+export function Kpi({ label, value, sub, color }) {
   return (
     <div className={styles.kpi}>
       <div className={styles.kpiLabel}>{label}</div>
-      <div className={styles.kpiValue}>{value}</div>
+      <div className={styles.kpiValue} style={color && { color }}>{value}</div>
       {sub && <div className={styles.kpiSub}>{sub}</div>}
     </div>
   )

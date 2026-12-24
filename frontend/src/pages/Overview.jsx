@@ -3,14 +3,14 @@ import {
   Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import { useApi } from '../api/client.js'
-import { areaName, change, LEVEL_ORDER, manwon, number, percent, won } from '../components/format.js'
+import { achievementColor, areaName, change, LEVEL_ORDER, manwon, number, percent, won } from '../components/format.js'
 import { AiControls, AiResult, useAnalysis } from '../components/ai.jsx'
 import { Badge, Card, Kpi, Note, PageHead, ReferenceProfit, Status, Table } from '../components/ui.jsx'
 import { useWeek, WeekNotice, WeekSelect } from '../components/week.jsx'
 import styles from '../components/ui.module.css'
 
-const NAVY = '#1f3a6e'
-const LIGHT = '#9fb2da'
+const SALES = 'var(--main-strong)'
+const TARGET = '#8c8c86'
 
 function SalesChart({ type, rows }) {
   const Chart = type === 'line' ? LineChart : BarChart
@@ -24,13 +24,13 @@ function SalesChart({ type, rows }) {
         <Legend />
         {type === 'line' ? (
           <>
-            <Line isAnimationActive={false} dataKey="total_sales" name="매출" stroke={NAVY} strokeWidth={2} dot={false} />
-            <Line isAnimationActive={false} dataKey="target_sales" name="목표" stroke={LIGHT} strokeDasharray="4 4" dot={false} />
+            <Line isAnimationActive={false} dataKey="total_sales" name="매출" stroke={SALES} strokeWidth={2} dot={false} />
+            <Line isAnimationActive={false} dataKey="target_sales" name="목표" stroke={TARGET} strokeDasharray="4 4" dot={false} />
           </>
         ) : (
           <>
-            <Bar isAnimationActive={false} dataKey="total_sales" name="매출" fill={NAVY} />
-            <Bar isAnimationActive={false} dataKey="target_sales" name="목표" fill={LIGHT} />
+            <Bar isAnimationActive={false} dataKey="total_sales" name="매출" fill={SALES} />
+            <Bar isAnimationActive={false} dataKey="target_sales" name="목표" fill="#d6d6cf" />
           </>
         )}
       </Chart>
@@ -71,7 +71,7 @@ export default function Overview() {
       <WeekNotice data={data} />
       <div className={styles.cards}>
         <Kpi label="가맹점 합산 매출" value={won(total.total_sales)} sub={`전주 대비 ${change(total.sales_growth)}`} />
-        <Kpi label="목표 달성률" value={percent(total.target_achievement)} />
+        <Kpi label="목표 달성률" color={achievementColor(total.target_achievement)} value={percent(total.target_achievement)} />
         <Kpi label="이용 고객 수" value={number(total.customer_count)} sub={`전주 대비 ${change(total.customer_growth)}`} />
         <Kpi label="객단가" value={won(total.average_ticket)} />
         <Kpi label="운영손익" value={won(total.operating_profit)} sub={`이익률 ${percent(total.operating_margin)}`} />
@@ -92,7 +92,7 @@ export default function Overview() {
         <Table rowKey="id" rows={areas} columns={[
           { key: 'id', label: '권역', render: (r) => areaName(r.id) },
           { key: 's', label: '매출', num: true, render: (r) => won(r.total_sales) },
-          { key: 'a', label: '목표 달성률', num: true, render: (r) => percent(r.target_achievement) },
+          { key: 'a', label: '목표 달성률', num: true, render: (r) => <span style={{ color: achievementColor(r.target_achievement), fontWeight: 700 }}>{percent(r.target_achievement)}</span> },
           { key: 'g', label: '전주 대비', num: true, render: (r) => change(r.sales_growth) },
           { key: 'm', label: '운영이익률', num: true, render: (r) => percent(r.operating_margin) },
           { key: 'l', label: '인건비율', num: true, render: (r) => percent(r.labor_cost_rate) },
@@ -108,20 +108,19 @@ export default function Overview() {
           ]} />
           <p><Link to={`/alerts?week=${data.week_start}`}>전체 경고 보기 ({alerted.length})</Link></p>
         </Card>
-        <div>
-          <Card title={`AI 경영 분석 요약 (${data.week_start} 주)`}>
-            <AiControls {...ai} />
-            <AiResult item={ai.data?.summary} />
-          </Card>
-          <Card title="데이터 처리 상태">
-            <p>저장 {number(status.data.range.rows)}행 · 점포 {status.data.store_count}개 · {status.data.range.first_date} ~ {status.data.range.last_date}</p>
-            <p>오류 {status.data.issue_counts.error ?? 0} · 충돌 {status.data.issue_counts.conflict ?? 0} · 중복 {status.data.issue_counts.duplicate ?? 0} · 주의 {status.data.issue_counts.warning ?? 0}</p>
-            {last && <p>최근 처리: {last.file_name} ({last.status === 'processed' ? '완료' : '거부'}, {last.started_at.replace('T', ' ').slice(0, 19)})</p>}
-            <p>점포 합계와 전체 합계 차이: {won(status.data.store_reconciliation.difference)}</p>
-            <p>AI 실행 상태: {!ai.data?.ai.key_configured ? '미연결' : ai.data.ai.running ? '실행 중' : '연결됨 (대기)'}</p>
-          </Card>
-        </div>
+        <Card title="데이터 처리 상태">
+          <p>저장 {number(status.data.range.rows)}행 · 점포 {status.data.store_count}개 · {status.data.range.first_date} ~ {status.data.range.last_date}</p>
+          <p>오류 {status.data.issue_counts.error ?? 0} · 충돌 {status.data.issue_counts.conflict ?? 0} · 중복 {status.data.issue_counts.duplicate ?? 0} · 주의 {status.data.issue_counts.warning ?? 0}</p>
+          {last && <p>최근 처리: {last.file_name} ({last.status === 'processed' ? '완료' : '거부'}, {last.started_at.replace('T', ' ').slice(0, 19)})</p>}
+          <p>점포 합계와 전체 합계 차이: {won(status.data.store_reconciliation.difference)}</p>
+          <p>AI 실행 상태: {!ai.data?.ai.key_configured ? '미연결' : ai.data.ai.running ? '실행 중' : '연결됨 (대기)'}</p>
+        </Card>
       </div>
+
+      <Card title={`AI 경영 분석 요약 (${data.week_start} 주)`}>
+        <AiControls {...ai} />
+        <AiResult item={ai.data?.summary} stores={data.stores} />
+      </Card>
     </>
   )
 }

@@ -1,10 +1,10 @@
 .shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-.sidebar { background: var(--navy-900); color: var(--white); padding: 20px 12px; }
+.sidebar { background: var(--main); color: var(--ink); padding: 20px 12px; }
 .brand { font-weight: 700; padding: 0 10px 20px; line-height: 1.4; }
 .nav { display: flex; flex-direction: column; gap: 4px; }
-.link { color: var(--navy-100); text-decoration: none; padding: 9px 10px; border-radius: 6px; }
-.link:hover { background: var(--navy-700); }
-.active { composes: link; background: var(--navy-700); color: var(--white); font-weight: 600; }
+.link { color: var(--ink); text-decoration: none; padding: 9px 10px; border-radius: 6px; }
+.link:hover { background: var(--main-soft); }
+.active { composes: link; background: var(--white); color: var(--ink); font-weight: 600; }
 .main { padding: 24px 28px; min-width: 0; }
 @media (max-width: 760px) {
   .shell { grid-template-columns: 1fr; }

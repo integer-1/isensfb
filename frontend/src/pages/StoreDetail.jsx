@@ -47,8 +47,8 @@ export default function StoreDetail() {
             <YAxis tickFormatter={manwon} width={60} />
             <Tooltip formatter={won} />
             <Legend />
-            <Line isAnimationActive={false} dataKey="total_sales" name="매출" stroke="#1f3a6e" strokeWidth={2} dot={false} />
-            <Line isAnimationActive={false} dataKey="target_sales" name="목표" stroke="#9fb2da" strokeDasharray="4 4" dot={false} />
+            <Line isAnimationActive={false} dataKey="total_sales" name="매출" stroke="var(--main-strong)" strokeWidth={2} dot={false} />
+            <Line isAnimationActive={false} dataKey="target_sales" name="목표" stroke="#8c8c86" strokeDasharray="4 4" dot={false} />
           </LineChart>
         </ResponsiveContainer>
       </Card>

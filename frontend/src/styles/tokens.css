@@ -1,13 +1,18 @@
 :root {
-  --navy-900: #0f1f3d;
-  --navy-700: #1f3a6e;
-  --navy-500: #3d5fa8;
-  --navy-100: #e6ecf7;
+  /* Beoltoon brand yellow: RGB 255 / 220 / 136 */
+  --main: #ffdc88;
+  --main-strong: #e3a712; /* chart lines and bars, visible on white */
+  --main-soft: #fff5da;
+  --ink: #1d1d1b;         /* headings and text on yellow */
+  /* target achievement */
+  --met: #1d5fd1;
+  --missed: #c52f2f;
+
   --white: #ffffff;
   --gray-50: #f7f8fa;
   --gray-200: #e3e6ec;
   --gray-500: #6b7280;
-  --text: #1a2233;
+  --text: #262622;
 
   /* alert levels */
   --normal: #1e8a4c;

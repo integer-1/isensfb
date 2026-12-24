@@ -1,7 +1,28 @@
-.analysis { line-height: 1.6; }
-.analysis h3 { font-size: 13px; color: var(--navy-700); margin: 14px 0 4px; }
-.analysis ul, .analysis ol { margin: 4px 0; padding-left: 20px; }
-.evidence { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
-.evidence span { background: var(--navy-100); border-radius: 6px; padding: 1px 8px; font-size: 12px; }
+.analysis { line-height: 1.55; }
+.analysis h3 { font-size: 14px; color: var(--ink); margin: 18px 0 8px; }
+.summary { background: var(--main-soft); border-left: 5px solid var(--main); border-radius: var(--radius); padding: 14px 16px; font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; align-items: start; }
+.card { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+.card p { margin: 8px 0 0; }
+.cardTitle { font-weight: 700; color: var(--ink); }
+.high { composes: card; border-top: 4px solid var(--critical); }
+.medium { composes: card; border-top: 4px solid var(--warning); }
+.low { composes: card; border-top: 4px solid var(--gray-500); }
+.priority { display: inline-block; font-size: 11px; font-weight: 700; color: var(--gray-500); margin-bottom: 4px; }
+.goal { background: var(--gray-50); border-radius: 6px; padding: 6px 8px; font-size: 13px; }
+.values { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.value { display: flex; flex-direction: column; background: var(--main-soft); border-radius: 8px; padding: 6px 10px; }
+.value span { font-size: 11px; color: var(--gray-500); }
+.value strong { font-size: 17px; }
+.value small { font-size: 11px; color: var(--gray-500); }
+.bullet { border-top: 1px solid var(--gray-200); padding-top: 8px; }
+.more { margin-top: 8px; }
+.more > div { margin-top: 8px; }
+.analysis summary { cursor: pointer; color: var(--gray-500); font-size: 13px; margin-top: 6px; }
 .tag { background: var(--warning-bg); color: var(--warning); border-radius: 999px; padding: 1px 8px; font-size: 11px; }
-.meta { color: var(--gray-500); font-size: 12px; }
+.meta { color: var(--gray-500); font-size: 12px; margin-top: 4px; }
+.areaButton { display: flex; justify-content: space-between; align-items: center; width: 100%; background: var(--white); border: 0; padding: 0; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.areaButton span { background: var(--main); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+.stores { list-style: none; margin: 8px 0 0; padding: 0; }
+.stores li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; border-top: 1px solid var(--gray-200); padding: 6px 0; font-size: 13px; }
+.storeNote { flex-basis: 100%; }
