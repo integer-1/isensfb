@@ -1,0 +1,2 @@
+date,store_id,store_name,area_id,customer_count,usage_sales,food_sales,total_sales,total_work_hours,labor_cost,food_cost,other_cost,target_sales
+2027-02-10,BT011,벌툰 가상 11호점,INCHEON,130,900000,450000,1350000,26,312000,105000,300000,1000000

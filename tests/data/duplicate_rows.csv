@@ -1,0 +1,3 @@
+date,store_id,store_name,area_id,customer_count,usage_sales,food_sales,total_sales,total_work_hours,labor_cost,food_cost,other_cost,target_sales
+2027-01-04,BT001,벌툰 가상 01호점,SEOUL,100,700000,300000,1000000,20,240000,105000,300000,1000000
+2027-01-04,BT001,벌툰 가상 01호점,SEOUL,100,700000,300000,1000000,20,240000,105000,300000,1000000
