@@ -1,0 +1,2 @@
+﻿id,file_name,file_hash,source,status,message,started_at,duration_ms,source_rows,accepted_rows,duplicate_rows,conflict_rows,rejected_rows,source_sales,accepted_sales,duplicate_sales,conflict_sales,rejected_sales,unknown_sales_rows
+1,beoltoon_daily_sales_final.csv,9a0a87dc7ad7ae86a258892851ccf4369bb6ab1c738fad40a536432077fd4067,cli,processed,,2026-12-24T10:41:21+09:00,42,870,870,0,0,0,1254023100,1254023100,0,0,0,0

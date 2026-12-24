@@ -166,7 +166,7 @@ function ActionCard({ action }) {
       <span className={styles.priority}>우선순위 {PRIORITY[action.priority]}</span>
       <div className={styles.cardTitle}>{action.title}</div>
       <div className={styles.meta}>담당: {action.owner}</div>
-      <p className={styles.goal}>🎯 {action.success_criterion}</p>
+      <p className={styles.goal}>🎯 효과 측정: {action.success_criterion}</p>
       <details>
         <summary>상세 내용</summary>
         <p>{action.detail}</p>

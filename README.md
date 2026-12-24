@@ -1,10 +1,8 @@
 # isensfb
 
-> This project is under development.
-
 ## Overview
 
-A management system for a franchise headquarters: it analyzes daily store results, flags stores that need attention and, in a later stage, will add AI analysis and weekly reports. All data is fictional.
+A management system for a franchise headquarters: it analyzes daily store results, flags stores that need attention, adds AI analysis and produces weekly reports. All data is fictional.
 
 ## Data
 
@@ -66,6 +64,8 @@ The server calls the Claude API (`claude-opus-5-6`) to analyze the latest comple
 2. `cp .env.example .env` and set `ANTHROPIC_API_KEY` in `.env`.
 3. Restart the server.
 
+To run without AI calls, start the server with an empty key: `ANTHROPIC_API_KEY= python3 -m uv run uvicorn app.main:app --app-dir backend --port 8000`.
+
 It runs automatically after an upload, after a threshold or target change, and at server start. Unchanged inputs are not sent again. Each call is retried up to 3 times and recorded on the Data Management screen. Without a key the screens show that AI is not connected. API usage is billed to your Console organization.
 
 ## Weekly Reports and Input Folder
@@ -88,6 +88,26 @@ Run the tests:
 python3 -m uv run pytest
 ```
 
+Run the ten acceptance scenarios and timing measurements (rewrites `docs/test_results.md`, never calls the Claude API):
+
+```bash
+python3 -m uv run python scripts/acceptance.py
+```
+
+Export the AI call log and processing history of the local database to `docs/logs/`:
+
+```bash
+python3 -m uv run python scripts/export_logs.py
+```
+
+## Documents
+
+Written in Korean:
+
+- [Test results](docs/test_results.md): the ten scenarios, processing time and manual steps
+- [Implemented and not implemented features](docs/features.md)
+- [AI call and processing logs](docs/logs/)
+
 ## Project Layout
 
 | Path | Content |
@@ -99,12 +119,8 @@ python3 -m uv run pytest
 | `backend/app/web` | Read models for the screens |
 | `frontend/src` | React screens |
 | `tests` | Tests and exception data |
-
-## Status
-
-Implemented: CSV ingestion, KPI and alert calculation, AI analysis, weekly reports, input folder detection, and the Overview, Store Performance, Alerts, Data Management and Settings screens.
-
-Not implemented: connection to real POS or ERP systems, login and user permissions.
+| `scripts` | Acceptance scenarios and log export |
+| `docs` | Test results, feature list, logs |
 
 ## License
 
