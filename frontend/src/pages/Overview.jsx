@@ -78,6 +78,7 @@ export default function Overview() {
         <Kpi label="인건비율" value={percent(total.labor_cost_rate)} />
         <Kpi label="식음료 원가율" value={percent(total.food_cost_rate)} />
         <Kpi label="근무시간당 매출" value={won(total.sales_per_work_hour)} />
+        <Kpi label="총 점포 수" value={`${data.stores.length}개`} />
       </div>
       <ReferenceProfit value={total.reference_profit} />
 

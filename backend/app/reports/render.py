@@ -150,6 +150,7 @@ def highlights(report: dict, levels: list) -> list:
             kpi_card("운영손익", won(o["operating_profit"]), "이익률 " + pct(o["operating_margin"])),
             kpi_card("인건비율", pct(o["labor_cost_rate"])),
             kpi_card("식음료 원가율", pct(o["food_cost_rate"])),
+            kpi_card("총 점포 수", f"{len(report['stores'])}개"),
             class_="cards"),
         tag("h2", "점포 경고"),
         tag("div",
