@@ -34,7 +34,7 @@ export default function Board() {
   if (week.empty) {
     return (
       <>
-        <PageHead title="한눈에 보기" />
+        <PageHead title="필수 구현 한눈에 보기" />
         <Note>저장된 데이터가 없습니다. <Link to="/data">Data Management</Link>에서 CSV를 업로드하세요.</Note>
       </>
     )
@@ -49,7 +49,7 @@ export default function Board() {
 
   return (
     <>
-      <PageHead title="한눈에 보기"><WeekSelect {...week} /></PageHead>
+      <PageHead title="필수 구현 한눈에 보기"><WeekSelect {...week} /></PageHead>
       <nav className={page.jump}>
         {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>

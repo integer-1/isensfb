@@ -12,7 +12,7 @@
 | 이상 감지 | 정상·주의·위험 판정, 기준과 점포별 목표 변경 시 다시 계산 |
 | AI 분석 | 서버에서 Claude API 호출, 전체 요약과 경고 점포별 분석, 사실과 가설 분리, 근거 숫자는 시스템 계산값, 최대 3회 시도, 실패 원인 기록, 입력이 같으면 재호출 안 함, 키가 없으면 미연결 표시 |
 | 주간 보고서 | 완료된 주마다 자동 생성, 10개 항목, 내용이 바뀌면 새 버전, 화면 조회와 HTML 다운로드 |
-| 화면 | Overview, 한눈에 보기(입력·성적표·경고·AI 근거·이력과 처리 기준), Store Performance(점포 상세 포함), Alerts, Weekly Report, Data Management, Settings, 모바일 폭 대응 |
+| 화면 | Overview, 필수 구현 한눈에 보기(입력·성적표·경고·AI 근거·이력과 처리 기준), Store Performance(점포 상세 포함), Alerts, Weekly Report, Data Management, Settings, 모바일 폭 대응 |
 
 ## 구현하지 않은 기능
 

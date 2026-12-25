@@ -3,7 +3,7 @@ import styles from './Layout.module.css'
 
 const MENU = [
   ['/', 'Overview'],
-  ['/board', '한눈에 보기'],
+  ['/board', '필수 구현 한눈에 보기'],
   ['/stores', 'Store Performance'],
   ['/alerts', 'Alerts'],
   ['/report', 'Weekly Report'],
