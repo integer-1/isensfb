@@ -175,7 +175,8 @@ def create_app(
         if download:
             name = f"weekly-report-{row['week_start']}-v{row['version']}.html"
             headers["Content-Disposition"] = f'attachment; filename="{name}"'
-        html = render(json.loads(row["content"]), row["version"], row["created_at"])
+        html = render(json.loads(row["content"]), row["version"], row["created_at"],
+                      expand=download)
         return HTMLResponse(html, headers=headers)
 
     @app.get("/api/ai/status")
