@@ -1,0 +1,12 @@
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.jump a { background: var(--main-soft); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; text-decoration: none; }
+.heading { font-size: 17px; margin: 24px 0 10px; }
+.scroll { max-height: 360px; overflow: auto; }
+.rules { margin: 0; font-size: 13px; }
+.rules div { display: flex; flex-wrap: wrap; gap: 2px 12px; border-top: 1px solid var(--gray-200); padding: 6px 0; }
+.rules dt { font-weight: 700; min-width: 170px; }
+.rules dd { margin: 0; flex: 1 1 260px; }
+.alert { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; border-bottom: 1px solid var(--gray-200); padding: 7px 0; font-size: 13px; }
+.reason { flex: 1 1 260px; color: var(--gray-500); }
+.store { border-bottom: 1px solid var(--gray-200); padding: 8px 0; }
+.store summary { cursor: pointer; font-weight: 700; }

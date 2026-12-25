@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import Overview from './pages/Overview.jsx'
+import Board from './pages/Board.jsx'
 import StorePerformance from './pages/StorePerformance.jsx'
 import StoreDetail from './pages/StoreDetail.jsx'
 import Alerts from './pages/Alerts.jsx'
@@ -17,6 +18,7 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Overview />} />
+          <Route path="board" element={<Board />} />
           <Route path="stores" element={<StorePerformance />} />
           <Route path="stores/:storeId" element={<StoreDetail />} />
           <Route path="alerts" element={<Alerts />} />
