@@ -10,3 +10,7 @@
 .reason { flex: 1 1 260px; color: var(--gray-500); }
 .store { border-bottom: 1px solid var(--gray-200); padding: 8px 0; }
 .store summary { cursor: pointer; font-weight: 700; }
+.views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.views a { border: 1px solid var(--gray-200); border-radius: 8px; padding: 7px 12px; color: var(--ink); text-decoration: none; font-size: 13px; }
+.views a.current { background: var(--main); border-color: var(--main); font-weight: 700; }
+.views small { color: var(--gray-500); }

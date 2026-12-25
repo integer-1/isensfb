@@ -15,6 +15,31 @@ const SECTIONS = [
   ['ai', '④ AI 보고서와 근거'],
   ['history', '⑤ 오류·처리 이력'],
 ]
+// The demo cases run on their own servers so that they never mix with the real data.
+const VIEWS = [
+  { label: '실제 데이터', port: '8000', path: '/board' },
+  { label: '시연 1·3 정상 입력·조건 변경', port: '8001', path: '/board?week=2027-01-18' },
+  { label: '시연 2 오류·중복', port: '8001', path: '/board?week=2027-01-25' },
+  { label: '시연 4 AI 실패', port: '8002', path: '/board' },
+]
+
+function ViewSwitch({ week }) {
+  const { protocol, hostname, port } = window.location
+  const isCurrent = (view) => view.port === port
+    && (port !== '8001' || view.path.endsWith(week ?? ''))
+  return (
+    <div className={page.views}>
+      {VIEWS.map((view) => (
+        <a key={view.label} className={isCurrent(view) ? page.current : undefined}
+          href={`${protocol}//${hostname}:${view.port}${view.path}`}>
+          {view.label}
+        </a>
+      ))}
+      <small>시연 화면은 8001·8002 서버가 켜져 있어야 열립니다.</small>
+    </div>
+  )
+}
+
 // What the server does with each problem (ingest/validator.py, kpi/metrics.py).
 const RULES = [
   ['고객 수 0', '점포 객단가는 N/A입니다. 매출은 저장하고 합산하므로 권역·전체 객단가에도 포함됩니다.'],
@@ -35,6 +60,7 @@ export default function Board() {
     return (
       <>
         <PageHead title="필수 구현 한눈에 보기" />
+        <ViewSwitch />
         <Note>저장된 데이터가 없습니다. <Link to="/data">Data Management</Link>에서 CSV를 업로드하세요.</Note>
       </>
     )
@@ -50,6 +76,7 @@ export default function Board() {
   return (
     <>
       <PageHead title="필수 구현 한눈에 보기"><WeekSelect {...week} /></PageHead>
+      <ViewSwitch week={week.selected} />
       <nav className={page.jump}>
         {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>
@@ -137,6 +164,18 @@ export default function Board() {
               { key: 'message', label: '사유' },
               { key: 'file_name', label: '파일' },
               { key: 'line_no', label: '행', num: true },
+            ]} />
+          </div>
+        </Card>
+        <Card title="AI 호출 이력 (실패·재시도 확인)">
+          <div className={page.scroll}>
+            <Table rowKey="id" rows={input.ai_runs} empty="AI 호출 이력이 없습니다." columns={[
+              { key: 'status', label: '결과', render: (r) => (r.status === 'success' ? '성공' : '실패') },
+              { key: 'attempts', label: '시도', num: true, render: (r) => r.attempts.length },
+              { key: 'error', label: '실패 원인' },
+              { key: 'week_start', label: '주차' },
+              { key: 'scope', label: '대상', render: (r) => (r.scope === 'week' ? '주차 전체' : r.store_name) },
+              { key: 'started_at', label: '시각', render: (r) => r.started_at.replace('T', ' ').slice(0, 19) },
             ]} />
           </div>
         </Card>
