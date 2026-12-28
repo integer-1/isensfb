@@ -49,3 +49,9 @@ export const GROWTH_KPIS = [
   { key: 'labor_cost_growth', label: '인건비 증감' },
   { key: 'work_hours_growth', label: '근무시간 증감' },
 ]
+
+/** The server lists only the newest issues, so say so when some are left out. */
+export function issueCount({ issues, issue_counts }) {
+  const total = Object.values(issue_counts).reduce((sum, n) => sum + n, 0)
+  return total > issues.length ? `전체 ${number(total)}건 중 최근 ${number(issues.length)}건` : `${number(total)}건`
+}

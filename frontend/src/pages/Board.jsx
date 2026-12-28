@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useApi } from '../api/client.js'
-import { achievementColor, areaName, LEVEL_ORDER, number, percent, won } from '../components/format.js'
+import { achievementColor, areaName, issueCount, LEVEL_ORDER, number, percent, won } from '../components/format.js'
 import { AiControls, AiResult, useAnalysis } from '../components/ai.jsx'
 import { Badge, Card, Kpi, Note, PageHead, Status, Table } from '../components/ui.jsx'
 import { useWeek, WeekNotice, WeekSelect } from '../components/week.jsx'
@@ -155,7 +155,7 @@ export default function Board() {
 
       <section id="history">
         <h2 className={page.heading}>⑤ 오류·처리 이력</h2>
-        <Card title="오류·중복·주의 (최근 500건)">
+        <Card title={`오류·중복·주의 (${issueCount(input)})`}>
           <div className={page.scroll}>
             <Table rowKey="id" rows={input.issues} empty="기록된 오류가 없습니다." columns={[
               { key: 'severity', label: '구분', render: (i) => SEVERITY[i.severity] },

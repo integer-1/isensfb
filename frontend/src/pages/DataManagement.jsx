@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { request, useApi } from '../api/client.js'
-import { number, won } from '../components/format.js'
+import { issueCount, number, won } from '../components/format.js'
 import { Card, Kpi, Note, PageHead, Status, Table } from '../components/ui.jsx'
 import styles from '../components/ui.module.css'
 
@@ -72,7 +72,7 @@ export default function DataManagement() {
               { key: 'started_at', label: '처리 시각', render: (b) => b.started_at.replace('T', ' ').slice(0, 19) },
             ]} />
           </Card>
-          <Card title="검증 결과 · 오류 및 중복 이력 (최근 500건)">
+          <Card title={`검증 결과 · 오류 및 중복 이력 (${issueCount(data)})`}>
             <Table rowKey="id" rows={data.issues} empty="기록된 오류가 없습니다." columns={[
               { key: 'file_name', label: '파일' },
               { key: 'line_no', label: '행', num: true },
