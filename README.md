@@ -1,5 +1,81 @@
 # isensfb
 
+## 실행 안내 (한국어)
+
+로컬에서 실행하는 프로젝트입니다. 로그인이 없어 외부 접속 주소는 제공하지 않습니다. 모든 데이터는 가상입니다.
+
+### 준비물
+
+- Git, Python 3.12 이상, Node.js 22 이상
+- Claude API 키 (선택: 새 AI 분석을 만들 때만 필요)
+- 아래 명령은 macOS·Linux 셸 기준입니다.
+
+### 1. 설치
+
+```bash
+git clone https://github.com/integer-1/isensfb.git
+```
+
+```bash
+cd isensfb
+```
+
+```bash
+python3 -m pip install --user uv
+```
+
+```bash
+python3 -m uv sync
+```
+
+```bash
+(cd frontend && npm install && npm run build)
+```
+
+### 2. 데이터 넣기
+
+```bash
+(cd backend && python3 -m uv run python -m app.cli ../data/beoltoon_daily_sales_final.csv)
+```
+
+### 3. 실행
+
+```bash
+python3 -m uv run uvicorn app.main:app --app-dir backend --port 8000
+```
+
+브라우저에서 http://localhost:8000 을 엽니다. 메뉴의 **필수 구현 한눈에 보기**에서 입력 현황, 점포별 성적표, 경고, AI 보고서와 근거, 오류·처리 이력을 한 화면에서 볼 수 있습니다. 종료는 `Ctrl+C`입니다.
+
+### 4. AI 분석 켜기 (선택)
+
+키가 없어도 KPI, 경고, 주간 보고서는 동작하며 AI 부분은 "AI 미연결"로 표시됩니다. 켜려면 `.env.example`을 복사합니다.
+
+```bash
+cp .env.example .env
+```
+
+`.env`의 `ANTHROPIC_API_KEY`에 본인 키를 넣고 서버를 다시 시작합니다. 실제 API를 호출하므로 비용이 듭니다. `.env`는 커밋하지 않습니다.
+
+### 5. 시연 사례
+
+정상 입력, 오류·중복, 조건 변경, AI 실패의 네 가지 사례는 [검증과 시연 안내](docs/demo.md)를 따라 합니다. 화면 위쪽의 시연 전환 버튼은 시연 서버(8001·8002번 포트)를 따로 켠 경우에만 동작합니다.
+
+### 화면 미리보기
+
+시연 데이터 2027-01-18 주 기준입니다. AI 분석 문장은 API 키를 켜고 생성해 저장한 결과입니다.
+
+**Overview**
+
+![Overview](docs/images/overview.jpg)
+
+**필수 구현 한눈에 보기**
+
+![필수 구현 한눈에 보기](docs/images/board.jpg)
+
+**경고 목록과 AI 보고서** (저장된 결과를 키 없이 다시 연 화면이라 "AI 미연결" 안내가 함께 보입니다)
+
+![경고 목록과 AI 보고서](docs/images/ai_report.jpg)
+
 ## Overview
 
 A management system for a franchise headquarters: it analyzes daily store results, flags stores that need attention, adds AI analysis and produces weekly reports. All data is fictional.
